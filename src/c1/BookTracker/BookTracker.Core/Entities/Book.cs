@@ -20,4 +20,6 @@ public class Book
     public string? Genre { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; }
+
+    public ICollection<Review> Reviews { get; set; } = new List<Review>();
 }

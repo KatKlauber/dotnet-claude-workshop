@@ -15,7 +15,7 @@ namespace BookTracker.Data.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.9");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("BookTracker.Core.Entities.Author", b =>
                 {
@@ -147,6 +147,77 @@ namespace BookTracker.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BookTracker.Core.Entities.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(4000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ReviewerName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId", "CreatedAt");
+
+                    b.ToTable("Reviews", t =>
+                        {
+                            t.HasCheckConstraint("CK_Reviews_Rating", "Rating BETWEEN 1 AND 5");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BookId = 1,
+                            Comment = "Still the best career advice for developers.",
+                            CreatedAt = 1308089253888000000L,
+                            Rating = 5,
+                            ReviewerName = "Ada"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BookId = 1,
+                            Comment = "A few chapters feel dated, the rest is gold.",
+                            CreatedAt = 1308101640192000000L,
+                            Rating = 4,
+                            ReviewerName = "Linus"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BookId = 4,
+                            Comment = "The spice must flow.",
+                            CreatedAt = 1308085714944000000L,
+                            Rating = 5,
+                            ReviewerName = "Grace"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            BookId = 4,
+                            CreatedAt = 1308096331776000000L,
+                            Rating = 4,
+                            ReviewerName = "Alan"
+                        });
+                });
+
             modelBuilder.Entity("BookTracker.Core.Entities.Book", b =>
                 {
                     b.HasOne("BookTracker.Core.Entities.Author", "Author")
@@ -158,9 +229,25 @@ namespace BookTracker.Data.Migrations
                     b.Navigation("Author");
                 });
 
+            modelBuilder.Entity("BookTracker.Core.Entities.Review", b =>
+                {
+                    b.HasOne("BookTracker.Core.Entities.Book", "Book")
+                        .WithMany("Reviews")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
             modelBuilder.Entity("BookTracker.Core.Entities.Author", b =>
                 {
                     b.Navigation("Books");
+                });
+
+            modelBuilder.Entity("BookTracker.Core.Entities.Book", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618
         }

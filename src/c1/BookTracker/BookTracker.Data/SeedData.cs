@@ -24,4 +24,12 @@ internal static class SeedData
         new() { Id = 4, Title = "Dune", AuthorId = 4, Isbn = "9780441013593", TotalPages = 412, Genre = "Science Fiction", CreatedAt = Seeded },
         new() { Id = 5, Title = "The Name of the Wind", AuthorId = 5, Isbn = "9780756404741", TotalPages = 662, Genre = "Fantasy", CreatedAt = Seeded },
     ];
+
+    public static readonly Review[] Reviews =
+    [
+        new() { Id = 1, BookId = 1, ReviewerName = "Ada", Rating = 5, Comment = "Still the best career advice for developers.", CreatedAt = Seeded.AddDays(3) },
+        new() { Id = 2, BookId = 1, ReviewerName = "Linus", Rating = 4, Comment = "A few chapters feel dated, the rest is gold.", CreatedAt = Seeded.AddDays(10) },
+        new() { Id = 3, BookId = 4, ReviewerName = "Grace", Rating = 5, Comment = "The spice must flow.", CreatedAt = Seeded.AddDays(1) },
+        new() { Id = 4, BookId = 4, ReviewerName = "Alan", Rating = 4, Comment = null, CreatedAt = Seeded.AddDays(7) },
+    ];
 }

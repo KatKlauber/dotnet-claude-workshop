@@ -12,6 +12,7 @@ public static class DependencyInjection
         services.AddDbContext<BookTrackerDbContext>(options => options.UseSqlite(connectionString));
         services.AddScoped<IBookRepository, BookRepository>();
         services.AddScoped<IAuthorRepository, AuthorRepository>();
+        services.AddScoped<IReviewRepository, ReviewRepository>();
         return services;
     }
 }

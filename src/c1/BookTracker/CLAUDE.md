@@ -33,14 +33,6 @@ Four projects, with a deliberate dependency direction:
 Endpoints are grouped under `BookTracker.Api/Endpoints/`. Data access lives in
 `BookTracker.Data`. Keep the dependency direction intact.
 
-## Conventions
-
-- **Return DTOs, never EF entities** across the API boundary. DTOs live in `BookTracker.Core/Dtos`.
-- **Validate inputs at the endpoint** before they reach the data layer.
-- **Keep endpoints thin** — business logic belongs in Core services, not in the handler.
-- **Parameterized queries / EF LINQ only** — never build SQL by string concatenation.
-- **Async all the way** — use the async EF APIs and thread `CancellationToken` through.
-- **Schema changes go through EF Core migrations** in `BookTracker.Data`.
 
 ## Notes
 
