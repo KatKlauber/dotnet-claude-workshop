@@ -6,6 +6,9 @@ namespace BookTracker.Api.Endpoints;
 
 public static class BookEndpoints
 {
+    /// <summary>
+    /// Maps the <c>/api/books</c> routes: list, search by title, get by id, create, update and delete.
+    /// </summary>
     public static IEndpointRouteBuilder MapBookEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/books").WithTags("Books");
@@ -56,6 +59,7 @@ public static class BookEndpoints
         return app;
     }
 
+    /// <summary>Builds the 400 validation problem returned when a request names an author that doesn't exist.</summary>
     private static ValidationProblem AuthorNotFoundProblem(int authorId) =>
         TypedResults.ValidationProblem(new Dictionary<string, string[]>
         {

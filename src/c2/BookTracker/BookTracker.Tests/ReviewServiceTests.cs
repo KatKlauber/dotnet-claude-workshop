@@ -6,6 +6,7 @@ namespace BookTracker.Tests;
 
 public class ReviewServiceTests
 {
+    /// <summary>A book's reviews come back ordered newest first.</summary>
     [Fact]
     public async Task GetForBookAsync_ReturnsReviews_NewestFirst()
     {
@@ -21,6 +22,7 @@ public class ReviewServiceTests
         Assert.Equal("Old", result[1].Body);
     }
 
+    /// <summary>Reviews for other books are excluded.</summary>
     [Fact]
     public async Task GetForBookAsync_OnlyReturnsReviewsForThatBook()
     {
@@ -35,6 +37,7 @@ public class ReviewServiceTests
         Assert.Equal(1, only.BookId);
     }
 
+    /// <summary>A book with no reviews returns an empty list, not null.</summary>
     [Fact]
     public async Task GetForBookAsync_WithNoReviews_ReturnsEmpty()
     {
@@ -45,12 +48,15 @@ public class ReviewServiceTests
         Assert.Empty(result);
     }
 
+    /// <summary>List-backed fake of <see cref="IReviewRepository"/> so the service can be tested without a database.</summary>
     private sealed class InMemoryReviewRepository : IReviewRepository
     {
         private readonly List<Review> _reviews = [];
 
+        /// <summary>Stores a review for the test to query.</summary>
         public void Add(Review review) => _reviews.Add(review);
 
+        /// <summary>Returns the stored reviews for one book, newest first.</summary>
         public Task<IReadOnlyList<Review>> GetForBookAsync(int bookId, CancellationToken ct = default)
             => Task.FromResult<IReadOnlyList<Review>>(
                 _reviews.Where(r => r.BookId == bookId)

@@ -7,5 +7,6 @@ namespace BookTracker.Core.Interfaces;
 /// </summary>
 public interface IReviewRepository
 {
+    /// <summary>Loads the reviews for one book, newest first.</summary>
     Task<IReadOnlyList<Review>> GetForBookAsync(int bookId, CancellationToken ct = default);
 }

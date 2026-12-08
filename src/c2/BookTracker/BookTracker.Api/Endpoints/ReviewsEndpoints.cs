@@ -6,6 +6,10 @@ namespace BookTracker.Api.Endpoints;
 
 public static class ReviewsEndpoints
 {
+    /// <summary>
+    /// Maps <c>GET /api/books/{id}/reviews</c>, which returns a book's reviews newest first, or 404 if
+    /// the book doesn't exist.
+    /// </summary>
     public static IEndpointRouteBuilder MapReviewsEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/books/{id:int}/reviews").WithTags("Reviews");

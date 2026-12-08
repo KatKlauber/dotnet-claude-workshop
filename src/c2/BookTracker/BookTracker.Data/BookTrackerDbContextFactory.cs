@@ -8,6 +8,7 @@ namespace BookTracker.Data;
 /// </summary>
 public class BookTrackerDbContextFactory : IDesignTimeDbContextFactory<BookTrackerDbContext>
 {
+    /// <summary>Builds a context pointed at the local <c>booktracker.db</c> SQLite file.</summary>
     public BookTrackerDbContext CreateDbContext(string[] args)
     {
         var options = new DbContextOptionsBuilder<BookTrackerDbContext>()
