@@ -15,7 +15,7 @@ namespace BookTracker.Data.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.9");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("BookTracker.Core.Entities.Author", b =>
                 {
@@ -147,6 +147,37 @@ namespace BookTracker.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BookTracker.Core.Entities.ReadingProgress", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CurrentPage")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly?>("FinishedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly?>("StartedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId")
+                        .IsUnique();
+
+                    b.ToTable("ReadingProgress", (string)null);
+                });
+
             modelBuilder.Entity("BookTracker.Core.Entities.Review", b =>
                 {
                     b.Property<int>("Id")
@@ -235,6 +266,17 @@ namespace BookTracker.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("BookTracker.Core.Entities.ReadingProgress", b =>
+                {
+                    b.HasOne("BookTracker.Core.Entities.Book", "Book")
+                        .WithOne()
+                        .HasForeignKey("BookTracker.Core.Entities.ReadingProgress", "BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
                 });
 
             modelBuilder.Entity("BookTracker.Core.Entities.Review", b =>

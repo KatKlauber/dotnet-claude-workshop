@@ -16,6 +16,8 @@ public class BookTrackerDbContext : DbContext
 
     public DbSet<Review> Reviews => Set<Review>();
 
+    public DbSet<ReadingProgress> ReadingProgress => Set<ReadingProgress>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Author>(entity =>
@@ -46,6 +48,23 @@ public class BookTrackerDbContext : DbContext
             entity.HasOne(r => r.Book)
                 .WithMany()
                 .HasForeignKey(r => r.BookId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ReadingProgress>(entity =>
+        {
+            entity.ToTable("ReadingProgress");
+            entity.HasKey(p => p.Id);
+
+            // One progress record per book, enforced in the database.
+            entity.HasIndex(p => p.BookId).IsUnique();
+
+            // Stored as text so the data stays readable and enum reordering can't remap rows.
+            entity.Property(p => p.Status).IsRequired().HasConversion<string>().HasMaxLength(20);
+
+            entity.HasOne(p => p.Book)
+                .WithOne()
+                .HasForeignKey<ReadingProgress>(p => p.BookId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
