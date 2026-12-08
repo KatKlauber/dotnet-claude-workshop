@@ -7,6 +7,9 @@ namespace BookTracker.Data;
 
 public static class DependencyInjection
 {
+    /// <summary>
+    /// Registers the SQLite-backed <see cref="BookTrackerDbContext"/> and the scoped repositories.
+    /// </summary>
     public static IServiceCollection AddBookTrackerData(this IServiceCollection services, string connectionString)
     {
         services.AddDbContext<BookTrackerDbContext>(options => options.UseSqlite(connectionString));

@@ -6,6 +6,10 @@ namespace BookTracker.Api.Endpoints;
 
 public static class AuthorEndpoints
 {
+    /// <summary>
+    /// Maps the <c>/api/authors</c> routes: list, get by id, create, update and delete
+    /// (delete returns 409 while the author still has books).
+    /// </summary>
     public static IEndpointRouteBuilder MapAuthorEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/authors").WithTags("Authors");

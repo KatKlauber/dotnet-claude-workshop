@@ -8,11 +8,13 @@ public class ReviewRepository : IReviewRepository
 {
     private readonly BookTrackerDbContext _context;
 
+    /// <summary>Creates the repository over the EF Core context.</summary>
     public ReviewRepository(BookTrackerDbContext context)
     {
         _context = context;
     }
 
+    /// <summary>Loads one book's reviews, newest first, without change tracking.</summary>
     public async Task<IReadOnlyList<Review>> GetForBookAsync(int bookId, CancellationToken ct = default)
     {
         // SQLite can't ORDER BY a DateTimeOffset, so sort newest-first client-side after the query.

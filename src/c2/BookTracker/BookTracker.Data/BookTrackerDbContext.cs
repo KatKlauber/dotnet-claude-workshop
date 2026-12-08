@@ -5,6 +5,7 @@ namespace BookTracker.Data;
 
 public class BookTrackerDbContext : DbContext
 {
+    /// <summary>Creates the context with options (provider, connection string) supplied by DI.</summary>
     public BookTrackerDbContext(DbContextOptions<BookTrackerDbContext> options)
         : base(options)
     {
@@ -16,6 +17,10 @@ public class BookTrackerDbContext : DbContext
 
     public DbSet<Review> Reviews => Set<Review>();
 
+    /// <summary>
+    /// Configures the schema: keys, required fields and max lengths, the Book→Author (restrict delete)
+    /// and Review→Book (cascade delete) relationships, and the seed data.
+    /// </summary>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Author>(entity =>
