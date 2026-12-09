@@ -15,7 +15,7 @@ namespace BookTracker.Data.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.9");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("BookTracker.Core.Entities.Author", b =>
                 {
@@ -72,6 +72,9 @@ namespace BookTracker.Data.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Genre")
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
@@ -100,6 +103,7 @@ namespace BookTracker.Data.Migrations
                             Id = 1,
                             AuthorId = 1,
                             CreatedAt = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "A hands-on guide to the craft of software development. Through dozens of practical tips, it covers writing flexible and maintainable code, avoiding duplication with the DRY principle, using tracer bullets and prototypes, automating with the right tools, and taking pragmatic responsibility for your work. A career-spanning classic for developers who want to think about programming as a craft.",
                             Genre = "Software",
                             Isbn = "9780201616224",
                             Title = "The Pragmatic Programmer",
@@ -110,6 +114,7 @@ namespace BookTracker.Data.Migrations
                             Id = 2,
                             AuthorId = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "A manual of software craftsmanship focused on writing code that humans can read. It argues that clean code is a matter of discipline: meaningful names, small functions that do one thing, clear comments only when needed, and rigorous handling of errors and boundaries. Includes detailed case studies that refactor messy code into clean code step by step.",
                             Genre = "Software",
                             Isbn = "9780132350884",
                             Title = "Clean Code",
@@ -120,6 +125,7 @@ namespace BookTracker.Data.Migrations
                             Id = 3,
                             AuthorId = 3,
                             CreatedAt = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "The foundational text on tackling complexity in software by modeling the business domain. It introduces a shared ubiquitous language between developers and domain experts, and building blocks such as entities, value objects, aggregates, repositories, and bounded contexts. A deep, strategic look at designing software that reflects how a business actually works.",
                             Genre = "Software",
                             Isbn = "9780321125217",
                             Title = "Domain-Driven Design",
@@ -130,6 +136,7 @@ namespace BookTracker.Data.Migrations
                             Id = 4,
                             AuthorId = 4,
                             CreatedAt = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Set on the desert planet Arrakis, the only source of the spice melange, this epic follows young Paul Atreides as his family is betrayed and he is drawn into a struggle for control of the planet and its people. A sweeping story of politics, religion, ecology, and prophecy that became one of the most influential science fiction novels ever written.",
                             Genre = "Science Fiction",
                             Isbn = "9780441013593",
                             Title = "Dune",
@@ -140,6 +147,7 @@ namespace BookTracker.Data.Migrations
                             Id = 5,
                             AuthorId = 5,
                             CreatedAt = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "The first day in the recounted life of Kvothe: a gifted young man who grows up among traveling performers, survives tragedy and poverty, and talks his way into a legendary university of magic. Framed as a memoir told over three days, it is a lyrical coming-of-age fantasy about music, magic, love, and the gap between a legend and the truth behind it.",
                             Genre = "Fantasy",
                             Isbn = "9780756404741",
                             Title = "The Name of the Wind",

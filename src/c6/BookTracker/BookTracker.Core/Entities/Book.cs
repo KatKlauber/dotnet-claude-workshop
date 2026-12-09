@@ -19,5 +19,8 @@ public class Book
 
     public string? Genre { get; set; }
 
+    /// <summary>A blurb describing the book. The primary text corpus for RAG (Day 2 Lab 3).</summary>
+    public string? Description { get; set; }
+
     public DateTimeOffset CreatedAt { get; set; }
 }

@@ -4,8 +4,15 @@ using BookTracker.Api.Options;
 using BookTracker.Api.Services;
 using BookTracker.Core.Services;
 using BookTracker.Data;
+using BookTracker.VectorStore;
+using BookTracker.VectorStore.Chunking;
+using BookTracker.VectorStore.Embeddings;
+using BookTracker.VectorStore.Ingestion;
+using BookTracker.VectorStore.Stores;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
+using OllamaSharp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,6 +51,33 @@ else
     builder.Services.AddScoped<IAgentService, AgentService>();
 }
 
+// --- Day 2: RAG (BookTracker.VectorStore) ---
+builder.Services.Configure<VectorStoreOptions>(builder.Configuration.GetSection("VectorStore"));
+
+// Embeddings via the Microsoft.Extensions.AI seam. Default: local Ollama (free). Swap the generator
+// registration for OpenAI without touching anything downstream.
+builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(sp =>
+{
+    var o = sp.GetRequiredService<IOptions<VectorStoreOptions>>().Value;
+    return new OllamaApiClient(new Uri(o.OllamaUrl), o.EmbeddingModel);
+});
+builder.Services.AddSingleton<IEmbeddingService, EmbeddingService>();
+builder.Services.AddSingleton<ITextChunker, TextChunker>();
+
+// Vector store: in-memory by default (no Docker), Qdrant when configured.
+var vectorProvider = builder.Configuration.GetValue<string>("VectorStore:Provider") ?? "InMemory";
+if (vectorProvider.Equals("Qdrant", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddSingleton<IVectorStore, QdrantVectorStore>();
+}
+else
+{
+    builder.Services.AddSingleton<IVectorStore, InMemoryVectorStore>();
+}
+
+builder.Services.AddScoped<CorpusIngestionService>();
+builder.Services.AddScoped<IRagService, RagService>();
+
 var app = builder.Build();
 
 // Apply migrations and seed at startup so the app is runnable straight from a clone.
@@ -51,6 +85,22 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<BookTrackerDbContext>();
     db.Database.Migrate();
+
+    // Best-effort RAG corpus ingestion. Skips silently if the embedding provider (Ollama) is
+    // unreachable so the app still runs from a clone without Docker/Ollama; /api/recommend works
+    // once ingestion succeeds.
+    var ingestion = scope.ServiceProvider.GetRequiredService<CorpusIngestionService>();
+    try
+    {
+        var count = await ingestion.IngestAsync();
+        app.Logger.LogInformation("RAG corpus ingested: {Count} chunks.", count);
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogWarning(ex,
+            "RAG corpus ingestion skipped (is Ollama running at the configured URL?). " +
+            "/api/recommend will be unavailable until ingestion succeeds.");
+    }
 }
 
 app.MapGet("/", () => "BookTracker API");
@@ -60,6 +110,7 @@ app.MapReviewsEndpoints();
 app.MapReadingProgressEndpoints();
 app.MapChatEndpoints();
 app.MapAgentEndpoints();
+app.MapRecommendEndpoints();
 
 app.Run();
 

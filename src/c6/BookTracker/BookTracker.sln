@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookTracker.Api", "BookTrac
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookTracker.Tests", "BookTracker.Tests\BookTracker.Tests.csproj", "{575C0E8C-D1F8-4926-B21F-48F3F1160F55}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookTracker.VectorStore", "BookTracker.VectorStore\BookTracker.VectorStore.csproj", "{737A2322-AEC5-4FA9-8957-B37CEBED863B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,18 @@ Global
 		{575C0E8C-D1F8-4926-B21F-48F3F1160F55}.Release|x64.Build.0 = Release|Any CPU
 		{575C0E8C-D1F8-4926-B21F-48F3F1160F55}.Release|x86.ActiveCfg = Release|Any CPU
 		{575C0E8C-D1F8-4926-B21F-48F3F1160F55}.Release|x86.Build.0 = Release|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Debug|x64.Build.0 = Debug|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Debug|x86.Build.0 = Debug|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Release|x64.ActiveCfg = Release|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Release|x64.Build.0 = Release|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Release|x86.ActiveCfg = Release|Any CPU
+		{737A2322-AEC5-4FA9-8957-B37CEBED863B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
