@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       { "matcher": "Bash|PowerShell", "hooks": [
-        { "type": "command", "command": "dotnet run .claude/hooks/block-destructive.cs" }
+        { "type": "command", "command": "dotnet run --file \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-destructive.cs\"", "timeout": 30 }
       ]}
     ],
     "PostToolUse": [
