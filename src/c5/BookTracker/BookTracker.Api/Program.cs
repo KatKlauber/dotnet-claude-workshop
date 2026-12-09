@@ -30,6 +30,20 @@ builder.Services.AddScoped<IClaudeService, ClaudeService>();
 // In-memory IDistributedCache for chat history — zero infra. Swap AddStackExchangeRedisCache for prod.
 builder.Services.AddDistributedMemoryCache();
 
+// Streaming + tool-calling agent. BookTrackerTools dispatches to the real Core services
+// (update_reading_progress calls the C4 IReadingProgressService — Day 1's feature is the agent's write surface).
+builder.Services.AddScoped<BookTracker.Api.Tools.BookTrackerTools>();
+builder.Services.AddScoped<IStreamingService, StreamingService>();
+// Lab 2 Part C: the same agent, with the SDK's tool runner driving the loop. Flip Anthropic:UseToolRunner.
+if (builder.Configuration.GetValue<bool>("Anthropic:UseToolRunner"))
+{
+    builder.Services.AddScoped<IAgentService, ToolRunnerAgentService>();
+}
+else
+{
+    builder.Services.AddScoped<IAgentService, AgentService>();
+}
+
 var app = builder.Build();
 
 // Apply migrations and seed at startup so the app is runnable straight from a clone.
@@ -45,6 +59,7 @@ app.MapAuthorEndpoints();
 app.MapReviewsEndpoints();
 app.MapReadingProgressEndpoints();
 app.MapChatEndpoints();
+app.MapAgentEndpoints();
 
 app.Run();
 
