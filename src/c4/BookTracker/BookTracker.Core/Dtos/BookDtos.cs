@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace BookTracker.Core.Dtos;
 
 /// <summary>Read model returned across the API boundary. Endpoints never return EF entities.</summary>
@@ -10,16 +12,17 @@ public record BookDto(
     string? Genre,
     DateTimeOffset CreatedAt);
 
+// Limits match BookTrackerDbContext.OnModelCreating; enforced by AddValidation() in the API.
 public record CreateBookRequest(
-    string Title,
-    int AuthorId,
-    string? Isbn,
-    int TotalPages,
-    string? Genre);
+    [Required, StringLength(500, MinimumLength = 1)] string Title,
+    [Range(1, int.MaxValue)] int AuthorId,
+    [StringLength(20)] string? Isbn,
+    [Range(1, 100_000)] int TotalPages,
+    [StringLength(100)] string? Genre);
 
 public record UpdateBookRequest(
-    string Title,
-    int AuthorId,
-    string? Isbn,
-    int TotalPages,
-    string? Genre);
+    [Required, StringLength(500, MinimumLength = 1)] string Title,
+    [Range(1, int.MaxValue)] int AuthorId,
+    [StringLength(20)] string? Isbn,
+    [Range(1, 100_000)] int TotalPages,
+    [StringLength(100)] string? Genre);

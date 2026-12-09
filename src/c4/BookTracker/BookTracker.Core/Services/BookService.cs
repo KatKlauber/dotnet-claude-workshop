@@ -29,7 +29,7 @@ public class BookService : IBookService
 
     public async Task<IReadOnlyList<BookDto>> SearchAsync(string term, CancellationToken ct = default)
     {
-        var books = await _books.SearchByTitleAsync(term, ct);
+        var books = await _books.SearchAsync(term, ct);
         return books.Select(ToDto).ToList();
     }
 

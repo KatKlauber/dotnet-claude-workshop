@@ -19,11 +19,24 @@ public class BookRepository : IBookRepository
     public async Task<Book?> GetByIdAsync(int id, CancellationToken ct = default)
         => await _context.Books.Include(b => b.Author).FirstOrDefaultAsync(b => b.Id == id, ct);
 
-    public async Task<IReadOnlyList<Book>> SearchByTitleAsync(string term, CancellationToken ct = default)
+    public async Task<IReadOnlyList<Book>> SearchAsync(string term, CancellationToken ct = default)
     {
-        var sql = $"SELECT * FROM Books WHERE Title LIKE '%{term}%'";
-        return await _context.Books.FromSqlRaw(sql).Include(b => b.Author).OrderBy(b => b.Title).AsNoTracking().ToListAsync(ct);
+        // EF parameterizes the pattern; escaping stops the term's own % and _ acting as wildcards.
+        var pattern = $"%{EscapeLike(term)}%";
+        return await _context.Books
+            .AsNoTracking()
+            .Include(b => b.Author)
+            .Where(b => EF.Functions.Like(b.Title, pattern, LikeEscape)
+                || EF.Functions.Like(b.Author!.Name, pattern, LikeEscape)
+                || (b.Genre != null && EF.Functions.Like(b.Genre, pattern, LikeEscape)))
+            .OrderBy(b => b.Title)
+            .ToListAsync(ct);
     }
+
+    private const string LikeEscape = "\\";
+
+    private static string EscapeLike(string term) =>
+        term.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
 
     public async Task AddAsync(Book book, CancellationToken ct = default)
     {

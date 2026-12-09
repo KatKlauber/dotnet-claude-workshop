@@ -134,7 +134,7 @@ public class ReadingProgressTests
         public Task<Book?> GetByIdAsync(int id, CancellationToken ct = default)
             => Task.FromResult(_books.FirstOrDefault(b => b.Id == id));
 
-        public Task<IReadOnlyList<Book>> SearchByTitleAsync(string term, CancellationToken ct = default)
+        public Task<IReadOnlyList<Book>> SearchAsync(string term, CancellationToken ct = default)
             => Task.FromResult<IReadOnlyList<Book>>(_books);
 
         public Task AddAsync(Book book, CancellationToken ct = default)

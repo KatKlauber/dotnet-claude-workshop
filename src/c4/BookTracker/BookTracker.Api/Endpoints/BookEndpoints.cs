@@ -6,6 +6,8 @@ namespace BookTracker.Api.Endpoints;
 
 public static class BookEndpoints
 {
+    private const int MaxSearchLength = 200;
+
     public static IEndpointRouteBuilder MapBookEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/books").WithTags("Books");
@@ -13,8 +15,19 @@ public static class BookEndpoints
         group.MapGet("/", async (IBookService service, CancellationToken ct) =>
             TypedResults.Ok(await service.GetAllAsync(ct)));
 
-        group.MapGet("/search", async (string q, IBookService service, CancellationToken ct) =>
-            TypedResults.Ok(await service.SearchAsync(q, ct)));
+        group.MapGet("/search", async Task<Results<Ok<IReadOnlyList<BookDto>>, ValidationProblem>> (
+            string q, IBookService service, CancellationToken ct) =>
+        {
+            if (string.IsNullOrWhiteSpace(q) || q.Length > MaxSearchLength)
+            {
+                return TypedResults.ValidationProblem(new Dictionary<string, string[]>
+                {
+                    ["q"] = [$"Search text is required and must be at most {MaxSearchLength} characters."],
+                });
+            }
+
+            return TypedResults.Ok(await service.SearchAsync(q, ct));
+        });
 
         group.MapGet("/{id:int}", async Task<Results<Ok<BookDto>, NotFound>> (
             int id, IBookService service, CancellationToken ct) =>

@@ -11,7 +11,8 @@ public interface IBookRepository
 
     Task<Book?> GetByIdAsync(int id, CancellationToken ct = default);
 
-    Task<IReadOnlyList<Book>> SearchByTitleAsync(string term, CancellationToken ct = default);
+    /// <summary>Books whose title, author name or genre contains <paramref name="term"/> (case-insensitive).</summary>
+    Task<IReadOnlyList<Book>> SearchAsync(string term, CancellationToken ct = default);
 
     Task AddAsync(Book book, CancellationToken ct = default);
 
