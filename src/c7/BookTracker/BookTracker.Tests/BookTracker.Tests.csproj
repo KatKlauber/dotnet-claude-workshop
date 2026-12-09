@@ -31,6 +31,7 @@
     <ProjectReference Include="..\BookTracker.Core\BookTracker.Core.csproj" />
     <ProjectReference Include="..\BookTracker.Data\BookTracker.Data.csproj" />
     <ProjectReference Include="..\BookTracker.Api\BookTracker.Api.csproj" />
+    <ProjectReference Include="..\BookTracker.Mcp\BookTracker.Mcp.csproj" />
   </ItemGroup>
 
 </Project>
